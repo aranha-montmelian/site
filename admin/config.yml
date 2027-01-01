@@ -28,7 +28,7 @@ collections:
         fields:
           - { name: active, label: Afficher l'annonce, widget: boolean, default: false }
           - { name: texte, label: Texte de l'annonce, widget: string, required: false, hint: "Exemple : Pas de cours pendant les vacances de Noël." }
-          - { name: lien, label: Lien « En savoir plus », widget: string, required: false, hint: "Facultatif. Adresse complète commençant par https://" }
+          - { name: lien, label: Lien « En savoir plus », widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false, hint: "Facultatif. Adresse complète commençant par https://" }
 
       - name: planning
         label: Planning
@@ -92,7 +92,7 @@ collections:
               - { name: id, label: Identifiant, widget: string, pattern: ['^[a-z0-9-]+$', 'Lettres minuscules, chiffres et tirets seulement'], hint: "Court et sans espace, par exemple dojo. Ne plus le changer une fois utilisé dans le planning." }
               - { name: nom, label: Nom, widget: string }
               - { name: adresse, label: Adresse, widget: string }
-              - { name: carte, label: Lien vers la carte, widget: string, required: false, hint: "Facultatif. Adresse complète commençant par https://" }
+              - { name: carte, label: Lien vers la carte, widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false, hint: "Facultatif. Adresse complète commençant par https://" }
 
       - name: tarifs
         label: Tarifs
@@ -122,7 +122,7 @@ collections:
             fields:
               - { name: titre, label: Titre, widget: string }
               - { name: texte, label: Texte, widget: text, required: false }
-              - { name: lien_formulaire, label: Lien du formulaire d'inscription, widget: string, hint: "Adresse complète commençant par https:// (Google Forms, HelloAsso…). Un formulaire Google s'affiche directement dans la page." }
+              - { name: lien_formulaire, label: Lien du formulaire d'inscription, widget: string, pattern: ['^https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], hint: "Adresse complète commençant par https:// (Google Forms, HelloAsso…). Un formulaire Google s'affiche directement dans la page." }
           - name: enfants
             label: Inscription ado / enfant
             widget: object
@@ -132,8 +132,8 @@ collections:
               - { name: contact_nom, label: Nom du contact, widget: string, required: false }
               - { name: contact_role, label: Rôle du contact, widget: string, required: false }
               - { name: email, label: E-mail, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
-              - { name: instagram, label: Lien Instagram, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
-              - { name: facebook, label: Lien Facebook, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
+              - { name: instagram, label: Lien Instagram, widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false, hint: "Laisser vide pour ne pas l'afficher." }
+              - { name: facebook, label: Lien Facebook, widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false, hint: "Laisser vide pour ne pas l'afficher." }
 
       - name: coachs
         label: Coachs
@@ -151,7 +151,7 @@ collections:
               - { name: role, label: Rôle, widget: string, required: false }
               - { name: photo, label: Photo, widget: image, accept: "image/jpeg,image/png,image/webp", required: false, hint: "Uniquement avec l'accord du coach. Sans photo, l'araignée du club s'affiche." }
               - { name: presentation, label: Présentation, widget: text, required: false }
-              - { name: instagram, label: Lien Instagram, widget: string, required: false }
+              - { name: instagram, label: Lien Instagram, widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false }
 
       - name: accueil
         label: Page d'accueil
@@ -177,8 +177,8 @@ collections:
         format: yaml
         fields:
           - { name: email, label: E-mail du club, widget: string }
-          - { name: instagram, label: Lien Instagram du club, widget: string }
-          - { name: facebook, label: Lien Facebook du club, widget: string, required: false }
+          - { name: instagram, label: Lien Instagram du club, widget: string, pattern: ['^https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'] }
+          - { name: facebook, label: Lien Facebook du club, widget: string, pattern: ['^(https://[^\s/?#]+\.[A-Za-z]{2,}([/?#]\S*)?)?$', 'Adresse complète commençant par https://, par exemple https://exemple.fr'], required: false }
 
       - name: mentions
         label: Mentions légales

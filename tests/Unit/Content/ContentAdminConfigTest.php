@@ -11,11 +11,12 @@ use Symfony\Component\Validator\Constraints\All;
 use Symfony\Component\Validator\Constraints\Collection;
 use Symfony\Component\Validator\Constraints\Existence;
 use Symfony\Component\Validator\Constraints\Required;
+use Symfony\Component\Validator\Constraints\Url;
 use Symfony\Component\Yaml\Yaml;
 
 /**
  * The admin forms and the build validation describe the same files: a field required by one and optional in the
- * other would let the club publish content that then breaks the build.
+ * other, or a link only checked by the build, would let the club publish content that then breaks the build.
  */
 final class ContentAdminConfigTest extends TestCase
 {
@@ -57,10 +58,12 @@ final class ContentAdminConfigTest extends TestCase
         foreach ($collection->fields as $name => $field) {
             \assert($field instanceof Existence);
             $nested = null;
+            $link = false;
             foreach (self::constraints($field->constraints) as $constraint) {
                 if ($constraint instanceof Collection) {
                     $nested = self::describeSchema($constraint);
                 }
+                $link = $link || $constraint instanceof Url;
                 if ($constraint instanceof All) {
                     foreach (self::constraints($constraint->constraints) as $inner) {
                         if ($inner instanceof Collection) {
@@ -69,7 +72,7 @@ final class ContentAdminConfigTest extends TestCase
                     }
                 }
             }
-            $fields[(string) $name] = ['required' => $field instanceof Required, 'fields' => $nested];
+            $fields[(string) $name] = ['required' => $field instanceof Required, 'link' => $link, 'fields' => $nested];
         }
         ksort($fields);
 
@@ -100,12 +103,29 @@ final class ContentAdminConfigTest extends TestCase
             self::assertIsString($name);
             $fields[$name] = [
                 'required' => false !== ($field['required'] ?? true),
+                'link' => self::acceptsOnlyLinks($field),
                 'fields' => \is_array($children) ? self::describeAdmin(self::listOfFields($children)) : null,
             ];
         }
         ksort($fields);
 
         return $fields;
+    }
+
+    /**
+     * @param array<string, mixed> $field
+     */
+    private static function acceptsOnlyLinks(array $field): bool
+    {
+        $pattern = $field['pattern'] ?? null;
+        if (!\is_array($pattern) || !\is_string($pattern[0] ?? null)) {
+            return false;
+        }
+        $accepts = static fn (string $value): bool => 1 === preg_match('~'.$pattern[0].'~', $value);
+
+        return $accepts('https://exemple.fr') && $accepts('https://www.exemple.fr/page?a=1#b')
+            && !$accepts('sdfgsdfg') && !$accepts('http://exemple.fr') && !$accepts('https://exemple')
+            && $accepts('') === (false === ($field['required'] ?? true));
     }
 
     /**

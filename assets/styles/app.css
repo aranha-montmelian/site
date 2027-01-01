@@ -953,7 +953,8 @@ p {
 }
 
 @media (max-width: 700px) {
-    .form-embed {
+    .form-embed,
+    .form-help {
         display: none;
     }
 

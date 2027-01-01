@@ -37,6 +37,8 @@
                     {% if inscription.adulte.texte is defined %}<p class="muted">{{ inscription.adulte.texte }}</p>{% endif %}
                     {% set embed = form_embed_url(inscription.adulte.lien_formulaire) %}
                     {% if embed %}
+                        {# Google redirects signed-in visitors through accounts.google.com and may still refuse to be embedded. #}
+                        <p class="form-help muted">Le formulaire ne s'affiche pas ? <a href="{{ inscription.adulte.lien_formulaire }}" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>.</p>
                         <iframe class="form-embed" src="{{ embed }}" title="Formulaire d'inscription adulte" loading="lazy"></iframe>
                         <a class="button form-button" href="{{ inscription.adulte.lien_formulaire }}" rel="noopener">Ouvrir le formulaire d'inscription</a>
                     {% else %}

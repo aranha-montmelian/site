@@ -73,6 +73,8 @@ final class PagesTest extends WebTestCase
 
         self::assertStringEndsWith('/viewform?embedded=true', (string) $crawler->filter('iframe.form-embed')->attr('src'));
         self::assertStringEndsWith('/viewform', (string) $crawler->filter('a.form-button')->attr('href'));
+        self::assertStringEndsWith('/viewform', (string) $crawler->filter('.form-help a')->attr('href'));
+        self::assertStringContainsString('frame-src https://docs.google.com https://accounts.google.com;', (string) $crawler->filter('meta[http-equiv="Content-Security-Policy"]')->attr('content'));
         self::assertSelectorTextContains('#inscription aside', 'Samuel Richard');
     }
 
