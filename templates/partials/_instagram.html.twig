@@ -1,0 +1,17 @@
+{% set posts = instagram_posts() %}
+{% if posts is not empty %}
+    <section class="section" aria-labelledby="instagram-titre">
+        <div class="container">
+            <h2 id="instagram-titre">Sur Instagram</h2>
+            <div class="instagram">
+                {% for post in posts %}
+                    <a href="{{ post.permalink }}" rel="noopener" title="Voir la publication sur Instagram">
+                        <img src="/instagram/{{ post.image }}" alt="{{ post.caption is not empty ? post.caption|length > 120 ? post.caption|slice(0, 119) ~ '…' : post.caption : 'Publication Instagram du club' }}" width="640" height="640" loading="lazy">
+                        {% if post.isVideo %}<span class="instagram__video" aria-label="Vidéo">▶</span>{% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+            <a class="button button--ghost" href="{{ contacts.instagram }}" rel="noopener">Suivre le club sur Instagram</a>
+        </div>
+    </section>
+{% endif %}

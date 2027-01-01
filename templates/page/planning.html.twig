@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planning & lieux{% endblock %}
+{% block description %}Horaires des cours de jiu-jitsu brésilien à Montmélian : kids, ados, adultes, open mat et compétition.{% endblock %}
+
+{% block body %}
+    {% set planning = content('planning') %}
+    <div class="page-header">
+        <div class="container">
+            <h1>Planning & lieux</h1>
+            <p class="lead">{{ planning.saison }}{% if planning.mention is defined %} · {{ planning.mention }}{% endif %}</p>
+        </div>
+    </div>
+
+    <section class="section" aria-label="Planning de la semaine">
+        <div class="container">
+            {% include 'partials/_planning.html.twig' %}
+            {% if planning.notes is defined %}
+                <ul class="notes">
+                    {% for note in planning.notes %}<li>{{ note }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="lieux-titre">
+        <div class="container">
+            <h2 id="lieux-titre">Les lieux</h2>
+            <div class="cards">
+                {% for lieu in places() %}
+                    <article class="card card--lieu" style="--lieu-couleur: {{ lieu.couleur }}">
+                        <h3>{{ lieu.nom }}</h3>
+                        <p class="muted">{{ lieu.adresse }}</p>
+                        {% if lieu.carte is defined %}<a class="link-arrow" href="{{ lieu.carte }}" rel="noopener">Voir sur la carte</a>{% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Worker « aranha-cms » : connexion GitHub de /admin et déclenchement horaire du workflow de déploiement.
+#   production : npx wrangler deploy                 → aranha-cms          (compte Cloudflare du club)
+#   recette    : npx wrangler deploy --env recette   → aranha-cms-recette  (compte Cloudflare de recette)
+# Les secrets (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GH_DISPATCH_TOKEN) se règlent avec
+# « wrangler secret put <NOM> [--env recette] » : voir DEPLOIEMENT.md.
+name = "aranha-cms"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Déclenche le workflow de déploiement au début de chaque heure.
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+GITHUB_REPO = "aranha-montmelian/site"
+WORKFLOW_FILE = "deploy.yml"
+ALLOWED_DOMAINS = "aranha-montmelian.pages.dev"
+
+# Recette : même dépôt GitHub, site sur aranha-montmelian-recette.pages.dev. À supprimer du compte de recette
+# le jour de la bascule (sinon le workflow serait déclenché deux fois par heure).
+[env.recette]
+[env.recette.triggers]
+crons = ["0 * * * *"]
+
+[env.recette.vars]
+GITHUB_REPO = "aranha-montmelian/site"
+WORKFLOW_FILE = "deploy.yml"
+ALLOWED_DOMAINS = "aranha-montmelian-recette.pages.dev"

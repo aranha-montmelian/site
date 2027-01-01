@@ -1,0 +1,12 @@
+periode: par an
+mention: Licence CFJJB (obligatoire) comprise dans le tarif.
+tarifs:
+  - categorie: Adulte
+    prix: 150
+    precision: 18 ans et plus
+  - categorie: Adolescent
+    prix: 90
+    precision: À partir de 11 ans
+  - categorie: Enfant
+    prix: 80
+    precision: À partir de 6 ans

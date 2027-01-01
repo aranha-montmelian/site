@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales{% endblock %}
+
+{% block body %}
+    {% set mentions = content('mentions') %}
+    {% set a_completer = '<span class="todo">à compléter</span>' %}
+    <div class="page-header">
+        <div class="container">
+            <h1>Mentions légales</h1>
+        </div>
+    </div>
+    <section class="section legal">
+        <div class="container">
+            <h2>Éditeur du site</h2>
+            <dl>
+                <dt>Association</dt><dd>{{ mentions.association ?? a_completer|raw }}</dd>
+                <dt>Siège</dt><dd>{{ mentions.siege ?? a_completer|raw }}</dd>
+                <dt>Numéro RNA / SIRET</dt><dd>{{ mentions.rna ?? a_completer|raw }}</dd>
+                <dt>Directeur·rice de la publication</dt><dd>{{ mentions.directeur_publication ?? a_completer|raw }}</dd>
+                <dt>Contact</dt><dd><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></dd>
+            </dl>
+
+            <h2 style="margin-top: 2.5rem">Hébergement</h2>
+            <p>Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis — <a href="https://www.cloudflare.com" rel="noopener">cloudflare.com</a></p>
+
+            <h2 style="margin-top: 2.5rem">Données personnelles</h2>
+            <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle. La mesure d'audience (Cloudflare Web Analytics) est anonyme et sans cookie.</p>
+            <p>Le formulaire d'inscription est un formulaire Google Forms : les informations saisies sont transmises à Google et traitées par l'association pour gérer les adhésions. Pour toute demande d'accès, de rectification ou de suppression, écrivez à <a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>.</p>
+
+            <h2 style="margin-top: 2.5rem">Crédits</h2>
+            <p>Photos : Aranha Montmélian et banques d'images libres de droits. Publications Instagram : © Aranha Montmélian.</p>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% set contacts = content('contacts') %}
+{% set annonce = content('annonce') %}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% if not site_indexable() %}<meta name="robots" content="noindex, nofollow">{% endif %}
+        <title>{% block title %}{% endblock %}{% if block('title') is not empty %} · {% endif %}Aranha Montmélian · Jiu-jitsu brésilien</title>
+        <meta name="description" content="{% block description %}{{ content('accueil').slogan }}. Horaires, tarifs et inscription du club de jiu-jitsu brésilien de Montmélian (Savoie).{% endblock %}">
+        <link rel="canonical" href="{{ site_url(path(app.request.attributes.get('_route') ?? 'home')) }}">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="fr_FR">
+        <meta property="og:site_name" content="Aranha Montmélian">
+        <meta property="og:title" content="{{ block('title') is not empty ? block('title') ~ ' · ' : '' }}Aranha Montmélian">
+        <meta property="og:description" content="{{ block('description') }}">
+        <meta property="og:image" content="{{ site_url(content('accueil').image) }}">
+        <meta name="theme-color" content="#0b0b0b">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://docs.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+        <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        <script src="{{ asset('app.js') }}" defer></script>
+    </head>
+    <body>
+        <a class="skip-link" href="#contenu">Aller au contenu</a>
+        {% if annonce.active %}
+            <div class="annonce" role="status">
+                {{ annonce.texte }}
+                {% if annonce.lien is defined %} <a href="{{ annonce.lien }}">En savoir plus</a>{% endif %}
+            </div>
+        {% endif %}
+        {% include 'partials/_header.html.twig' %}
+        <main id="contenu">
+            {% block body %}{% endblock %}
+        </main>
+        {% include 'partials/_footer.html.twig' %}
+        {% if analytics_token() is not empty %}
+            <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ analytics_token()|e('html_attr') }}"}'></script>
+        {% endif %}
+    </body>
+</html>

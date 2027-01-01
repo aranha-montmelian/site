@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block body %}
+    <section class="section cta-band">
+        <div class="container">
+            <h1>Page introuvable</h1>
+            <p class="lead" style="margin-inline: auto">Cette page n'existe pas ou a été déplacée.</p>
+            <div class="actions">
+                <a class="button" href="{{ path('home') }}">Retour à l'accueil</a>
+                <a class="button button--ghost" href="{{ path('planning') }}">Voir le planning</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,10 @@
+# Propose chaque mois, en une seule demande de fusion, la mise à jour des actions GitHub épinglées par SHA.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

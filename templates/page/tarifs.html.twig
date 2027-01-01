@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tarifs & inscription{% endblock %}
+{% block description %}Tarifs annuels et inscription au club de jiu-jitsu brésilien Aranha Montmélian.{% endblock %}
+
+{% block body %}
+    {% set tarifs = content('tarifs') %}
+    {% set inscription = content('inscription') %}
+    <div class="page-header">
+        <div class="container">
+            <h1>Tarifs & inscription</h1>
+        </div>
+    </div>
+
+    <section class="section" aria-labelledby="tarifs-titre">
+        <div class="container">
+            <h2 id="tarifs-titre">Tarifs</h2>
+            <div class="cards">
+                {% for tarif in tarifs.tarifs %}
+                    <article class="card">
+                        <h3>{{ tarif.categorie }}</h3>
+                        <span class="price">{{ tarif.prix|number_format(tarif.prix == tarif.prix|round ? 0 : 2, ',', ' ') }} € <small>{{ tarifs.periode }}</small></span>
+                        {% if tarif.precision is defined %}<p class="muted">{{ tarif.precision }}</p>{% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+            {% if tarifs.mention is defined %}<p class="notes" style="padding: 0">{{ tarifs.mention }}</p>{% endif %}
+        </div>
+    </section>
+
+    <section class="section section--alt" id="inscription" aria-labelledby="inscription-titre">
+        <div class="container">
+            <h2 id="inscription-titre">Inscription</h2>
+            <div class="inscription">
+                <div>
+                    <h3>{{ inscription.adulte.titre }}</h3>
+                    {% if inscription.adulte.texte is defined %}<p class="muted">{{ inscription.adulte.texte }}</p>{% endif %}
+                    {% set embed = form_embed_url(inscription.adulte.lien_formulaire) %}
+                    {% if embed %}
+                        <iframe class="form-embed" src="{{ embed }}" title="Formulaire d'inscription adulte" loading="lazy"></iframe>
+                        <a class="button form-button" href="{{ inscription.adulte.lien_formulaire }}" rel="noopener">Ouvrir le formulaire d'inscription</a>
+                    {% else %}
+                        <a class="button" href="{{ inscription.adulte.lien_formulaire }}" rel="noopener">Ouvrir le formulaire d'inscription</a>
+                    {% endif %}
+                </div>
+                {% set enfants = inscription.enfants %}
+                <aside class="card">
+                    <h3>{{ enfants.titre }}</h3>
+                    {% if enfants.texte is defined %}<p class="muted">{{ enfants.texte }}</p>{% endif %}
+                    {% if enfants.contact_nom is defined %}
+                        <p><strong>{{ enfants.contact_nom }}</strong>{% if enfants.contact_role is defined %}<br><span class="coach__role">{{ enfants.contact_role }}</span>{% endif %}</p>
+                    {% endif %}
+                    <ul class="contact-list">
+                        {% if enfants.email is defined %}<li><a href="mailto:{{ enfants.email }}">{{ enfants.email }}</a></li>{% endif %}
+                        {% if enfants.instagram is defined %}<li><a href="{{ enfants.instagram }}" rel="noopener">Instagram</a></li>{% endif %}
+                        {% if enfants.facebook is defined %}<li><a href="{{ enfants.facebook }}" rel="noopener">Facebook</a></li>{% endif %}
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+{% endblock %}

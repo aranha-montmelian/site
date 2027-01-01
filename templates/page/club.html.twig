@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le club{% endblock %}
+{% block description %}L'histoire et les coachs du club de jiu-jitsu brésilien Aranha Montmélian.{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div class="container">
+            <h1>Le club</h1>
+        </div>
+    </div>
+
+    <section class="section" aria-labelledby="histoire-titre">
+        <div class="container split">
+            <div>
+                <h2 id="histoire-titre">Notre histoire</h2>
+                {% for paragraphe in content('club').histoire|split("\n\n") %}<p class="lead">{{ paragraphe }}</p>{% endfor %}
+            </div>
+            <img src="{{ asset('images/logo.svg') }}" alt="Logo Aranha Brazilian Jiu Jitsu Montmélian" width="320" height="320" style="max-width: 320px; margin-inline: auto">
+        </div>
+    </section>
+
+    {% set coachs = content('coachs').coachs ?? [] %}
+    {% if coachs is not empty %}
+        <section class="section section--alt" aria-labelledby="coachs-titre">
+            <div class="container">
+                <h2 id="coachs-titre">Les coachs</h2>
+                <div class="cards">
+                    {% for coach in coachs %}
+                        <article class="card coach">
+                            <img class="coach__photo" src="{{ coach.photo ?? asset('images/araignee.svg') }}" alt="{{ coach.photo is defined ? coach.nom : '' }}" width="140" height="140" loading="lazy">
+                            <h3>{{ coach.nom }}</h3>
+                            {% if coach.role is defined %}<p class="coach__role">{{ coach.role }}</p>{% endif %}
+                            {% if coach.presentation is defined %}<p class="muted">{{ coach.presentation }}</p>{% endif %}
+                            {% if coach.instagram is defined %}<a class="link-arrow" href="{{ coach.instagram }}" rel="noopener">Instagram</a>{% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endblock %}

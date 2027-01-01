@@ -1,0 +1,48 @@
+saison: Saison 2026-2027
+mention: Hors vacances scolaires
+notes:
+  - "Section kids : enfants à partir de 6 ans, ados à partir de 11 ans."
+  - "Open mat : drills et/ou sparrings."
+creneaux:
+  - jour: lundi
+    debut: "18:00"
+    fin: "19:15"
+    cours: Cours kids / ado
+    public: kids
+    lieu: dojo
+  - jour: lundi
+    debut: "18:00"
+    fin: "19:30"
+    cours: Open mat adultes
+    public: adultes
+    lieu: dojo
+  - jour: mardi
+    debut: "20:00"
+    fin: "21:30"
+    cours: Entraînement avancé / compétition
+    public: adultes
+    lieu: halle
+  - jour: mercredi
+    debut: "19:30"
+    fin: "21:30"
+    cours: Cours technique
+    public: adultes
+    lieu: halle
+  - jour: jeudi
+    debut: "20:00"
+    fin: "21:30"
+    cours: Entraînement avancé / compétition
+    public: adultes
+    lieu: halle
+  - jour: vendredi
+    debut: "18:30"
+    fin: "20:00"
+    cours: Open mat kids / ado
+    public: kids
+    lieu: halle
+  - jour: vendredi
+    debut: "18:30"
+    fin: "20:00"
+    cours: Open mat adultes
+    public: adultes
+    lieu: halle

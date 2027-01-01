@@ -1,0 +1,6 @@
+framework:
+    # Les messages de validation des contenus s'adressent aux bénévoles du club : en français.
+    default_locale: fr
+    enabled_locales: [fr]
+    translator:
+        default_path: '%kernel.project_dir%/translations'

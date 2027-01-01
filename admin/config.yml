@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# __CMS_REPO__ et __CMS_AUTH_URL__ sont remplacés par app:build (variables CMS_REPO et CMS_AUTH_URL).
+# Toute modification des champs doit suivre src/Content/ContentSchema.php : ContentAdminConfigTest le vérifie.
+
+backend:
+  name: github
+  repo: __CMS_REPO__
+  branch: main
+  base_url: __CMS_AUTH_URL__
+  commit_messages:
+    update: "contenu : mise à jour de {{slug}} depuis /admin"
+    uploadMedia: "contenu : ajout de l'image {{path}}"
+    deleteMedia: "contenu : suppression de l'image {{path}}"
+
+media_folder: content/media
+public_folder: /media
+
+collections:
+  - name: site
+    label: Contenus du site
+    editor:
+      preview: false
+    files:
+      - name: annonce
+        label: Annonce (bandeau en haut du site)
+        file: content/annonce.yaml
+        format: yaml
+        fields:
+          - { name: active, label: Afficher l'annonce, widget: boolean, default: false }
+          - { name: texte, label: Texte de l'annonce, widget: string, required: false, hint: "Exemple : Pas de cours pendant les vacances de Noël." }
+          - { name: lien, label: Lien « En savoir plus », widget: string, required: false, hint: "Facultatif. Adresse complète commençant par https://" }
+
+      - name: planning
+        label: Planning
+        file: content/planning.yaml
+        format: yaml
+        fields:
+          - { name: saison, label: Saison, widget: string, hint: "Exemple : Saison 2026-2027" }
+          - { name: mention, label: Mention, widget: string, required: false, hint: "Exemple : Hors vacances scolaires" }
+          - name: notes
+            label: Informations sous le planning
+            widget: list
+            required: false
+            field: { name: note, label: Information, widget: string }
+          - name: creneaux
+            label: Créneaux
+            label_singular: Créneau
+            widget: list
+            summary: "{{jour}} {{debut}}-{{fin}} · {{cours}}"
+            fields:
+              - name: jour
+                label: Jour
+                widget: select
+                options:
+                  - { label: Lundi, value: lundi }
+                  - { label: Mardi, value: mardi }
+                  - { label: Mercredi, value: mercredi }
+                  - { label: Jeudi, value: jeudi }
+                  - { label: Vendredi, value: vendredi }
+                  - { label: Samedi, value: samedi }
+                  - { label: Dimanche, value: dimanche }
+              - { name: debut, label: Début, widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Format HH:MM, par exemple 18:30'] }
+              - { name: fin, label: Fin, widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Format HH:MM, par exemple 19:30'] }
+              - { name: cours, label: Cours, widget: string, hint: "Exemple : Open mat adultes" }
+              - name: public
+                label: Public
+                widget: select
+                options:
+                  - { label: Kids / ado, value: kids }
+                  - { label: Adultes, value: adultes }
+                  - { label: Tous publics, value: tous }
+              - name: lieu
+                label: Lieu
+                widget: relation
+                collection: site
+                file: lieux
+                value_field: "lieux.*.id"
+                display_fields: ["lieux.*.nom"]
+                search_fields: ["lieux.*.nom"]
+
+      - name: lieux
+        label: Lieux
+        file: content/lieux.yaml
+        format: yaml
+        fields:
+          - name: lieux
+            label: Lieux
+            label_singular: Lieu
+            widget: list
+            summary: "{{nom}}"
+            fields:
+              - { name: id, label: Identifiant, widget: string, pattern: ['^[a-z0-9-]+$', 'Lettres minuscules, chiffres et tirets seulement'], hint: "Court et sans espace, par exemple dojo. Ne plus le changer une fois utilisé dans le planning." }
+              - { name: nom, label: Nom, widget: string }
+              - { name: adresse, label: Adresse, widget: string }
+              - { name: carte, label: Lien vers la carte, widget: string, required: false, hint: "Facultatif. Adresse complète commençant par https://" }
+
+      - name: tarifs
+        label: Tarifs
+        file: content/tarifs.yaml
+        format: yaml
+        fields:
+          - { name: periode, label: Période, widget: string, hint: "Exemple : par an" }
+          - { name: mention, label: Mention, widget: string, required: false, hint: "Exemple : Licence CFJJB comprise dans le tarif." }
+          - name: tarifs
+            label: Tarifs
+            label_singular: Tarif
+            widget: list
+            summary: "{{categorie}} · {{prix}} €"
+            fields:
+              - { name: categorie, label: Catégorie, widget: string }
+              - { name: prix, label: Prix en euros, widget: number, value_type: float, min: 0 }
+              - { name: precision, label: Précision, widget: string, required: false, hint: "Exemple : À partir de 11 ans" }
+
+      - name: inscription
+        label: Inscription
+        file: content/inscription.yaml
+        format: yaml
+        fields:
+          - name: adulte
+            label: Inscription adulte
+            widget: object
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Texte, widget: text, required: false }
+              - { name: lien_formulaire, label: Lien du formulaire d'inscription, widget: string, hint: "Adresse complète commençant par https:// (Google Forms, HelloAsso…). Un formulaire Google s'affiche directement dans la page." }
+          - name: enfants
+            label: Inscription ado / enfant
+            widget: object
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: texte, label: Texte, widget: text, required: false }
+              - { name: contact_nom, label: Nom du contact, widget: string, required: false }
+              - { name: contact_role, label: Rôle du contact, widget: string, required: false }
+              - { name: email, label: E-mail, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
+              - { name: instagram, label: Lien Instagram, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
+              - { name: facebook, label: Lien Facebook, widget: string, required: false, hint: "Laisser vide pour ne pas l'afficher." }
+
+      - name: coachs
+        label: Coachs
+        file: content/coachs.yaml
+        format: yaml
+        fields:
+          - name: coachs
+            label: Coachs
+            label_singular: Coach
+            widget: list
+            required: false
+            summary: "{{nom}}"
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: role, label: Rôle, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image, accept: "image/jpeg,image/png,image/webp", required: false, hint: "Uniquement avec l'accord du coach. Sans photo, l'araignée du club s'affiche." }
+              - { name: presentation, label: Présentation, widget: text, required: false }
+              - { name: instagram, label: Lien Instagram, widget: string, required: false }
+
+      - name: accueil
+        label: Page d'accueil
+        file: content/accueil.yaml
+        format: yaml
+        fields:
+          - { name: image, label: Image de fond, widget: image, accept: "image/jpeg,image/png,image/webp", hint: "Photo du club ou photo libre de droits, au moins 1920 pixels de large. Jamais une image trouvée sur Google." }
+          - { name: image_alt, label: Description de l'image, widget: string, hint: "Pour les personnes malvoyantes. Exemple : Deux combattants en kimono sur le tatami." }
+          - { name: slogan, label: Slogan, widget: string }
+          - { name: presentation, label: Présentation, widget: text }
+          - { name: rejoindre, label: "Pour qui ? (encadré « Rejoindre le club »)", widget: string, hint: "Une phrase courte sur les âges et niveaux accueillis. À garder cohérente avec le planning." }
+
+      - name: club
+        label: Le club
+        file: content/club.yaml
+        format: yaml
+        fields:
+          - { name: histoire, label: Histoire du club, widget: text, hint: "Laisser une ligne vide pour commencer un nouveau paragraphe." }
+
+      - name: contacts
+        label: Contacts (pied de page)
+        file: content/contacts.yaml
+        format: yaml
+        fields:
+          - { name: email, label: E-mail du club, widget: string }
+          - { name: instagram, label: Lien Instagram du club, widget: string }
+          - { name: facebook, label: Lien Facebook du club, widget: string, required: false }
+
+      - name: mentions
+        label: Mentions légales
+        file: content/mentions.yaml
+        format: yaml
+        fields:
+          - { name: association, label: Nom officiel de l'association, widget: string, required: false }
+          - { name: siege, label: Adresse du siège, widget: string, required: false }
+          - { name: rna, label: Numéro RNA ou SIRET, widget: string, required: false }
+          - { name: directeur_publication, label: Directeur ou directrice de la publication, widget: string, required: false }

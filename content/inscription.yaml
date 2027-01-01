@@ -1,0 +1,11 @@
+adulte:
+  titre: Inscription adulte (18 ans et plus)
+  texte: Remplissez le formulaire d'inscription en ligne. Le club revient vers vous pour finaliser l'adhésion.
+  lien_formulaire: "https://docs.google.com/forms/d/e/1FAIpQLSdqzmtJGLEpKBrKDLQqCSzQAJClBLsM57aeNoevQvmCPldllw/viewform"
+enfants:
+  titre: Inscription ado / enfant
+  texte: Pour inscrire un enfant ou un adolescent, contactez le professeur de la section kids.
+  contact_nom: Samuel Richard
+  contact_role: Professeur enfants
+  email: aranhamontmelian@gmail.com
+  instagram: "https://www.instagram.com/sam.aranha/"

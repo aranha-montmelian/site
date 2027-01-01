@@ -1,0 +1,9 @@
+lieux:
+  - id: dojo
+    nom: Dojo de la place du Marché
+    adresse: Place du Marché, 73800 Montmélian
+    carte: "https://www.openstreetmap.org/search?query=Place%20du%20March%C3%A9%2C%2073800%20Montm%C3%A9lian"
+  - id: halle
+    nom: Halle de gymnastique
+    adresse: Rue Alexandre Ailloud, 73800 Montmélian
+    carte: "https://www.openstreetmap.org/search?query=Rue%20Alexandre%20Ailloud%2C%2073800%20Montm%C3%A9lian"

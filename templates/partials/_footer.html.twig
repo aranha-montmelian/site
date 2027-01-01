@@ -1,0 +1,37 @@
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <section>
+                <h2>Contact</h2>
+                <ul>
+                    <li><a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a></li>
+                    <li><a href="{{ contacts.instagram }}" rel="noopener">Instagram</a></li>
+                    {% if contacts.facebook is defined %}<li><a href="{{ contacts.facebook }}" rel="noopener">Facebook</a></li>{% endif %}
+                </ul>
+            </section>
+            <section>
+                <h2>Où nous trouver</h2>
+                <ul>
+                    {% for lieu in places() %}
+                        <li>{{ lieu.nom }}<br>{{ lieu.adresse }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+            <section>
+                <h2>Le site</h2>
+                <ul>
+                    <li><a href="{{ path('planning') }}">Planning & lieux</a></li>
+                    <li><a href="{{ path('tarifs') }}">Tarifs & inscription</a></li>
+                    <li><a href="{{ path('club') }}">Le club</a></li>
+                </ul>
+            </section>
+        </div>
+        <div class="footer__bottom">
+            <span>© {{ 'now'|date('Y') }} Aranha Montmélian · Brazilian Jiu-Jitsu</span>
+            <span class="footer__links">
+                <a href="{{ path('mentions') }}">Mentions légales</a>
+                {% if admin_published() %}<a href="/admin/" rel="nofollow">Espace club</a>{% endif %}
+            </span>
+        </div>
+    </div>
+</footer>

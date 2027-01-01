@@ -1,0 +1,27 @@
+{% set route = app.request.attributes.get('_route') %}
+{% set liens = [
+    {route: 'home', label: 'Accueil'},
+    {route: 'planning', label: 'Planning & lieux'},
+    {route: 'tarifs', label: 'Tarifs & inscription'},
+    {route: 'club', label: 'Le club'},
+] %}
+{% if classements_enabled() %}
+    {% set liens = liens|merge([{route: 'competitions', label: 'Compétitions'}]) %}
+{% endif %}
+<header class="header">
+    <div class="container header__inner">
+        <a class="brand" href="{{ path('home') }}">
+            <img src="{{ asset('images/araignee.svg') }}" alt="" width="46" height="46">
+            <span>Aranha<small>Montmélian BJJ</small></span>
+        </a>
+        <nav class="nav" data-nav aria-label="Navigation principale">
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
+            <ul class="nav__list" id="menu">
+                {% for lien in liens %}
+                    <li><a href="{{ path(lien.route) }}"{% if route == lien.route %} aria-current="page"{% endif %}>{{ lien.label }}</a></li>
+                {% endfor %}
+                <li class="nav__cta"><a href="{{ path('tarifs') }}#inscription">S'inscrire</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>

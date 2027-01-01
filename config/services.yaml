@@ -1,0 +1,18 @@
+parameters:
+    # Page Compétitions / Classements : passer à true en v2, quand app:sync-classements existe.
+    app.feature.classements: false
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $projectDir: '%kernel.project_dir%'
+            # Les tests pointent ces deux dossiers ailleurs (.env.test) : ils ne touchent jamais aux vrais fichiers.
+            string $contentDir: '%env(resolve:CONTENT_DIR)%'
+            string $dataDir: '%env(resolve:DATA_DIR)%'
+            bool $classementsEnabled: '%app.feature.classements%'
+
+    App\:
+        resource: '../src/'
+        exclude: '../src/{Kernel.php,Build/BuildKernel.php}'

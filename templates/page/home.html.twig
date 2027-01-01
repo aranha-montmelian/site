@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+    {% set accueil = content('accueil') %}
+    <section class="hero" style="--hero-image: url('{{ accueil.image }}')" aria-label="{{ accueil.image_alt }}">
+        <div class="container">
+            <img class="hero__logo" src="{{ asset('images/logo.svg') }}" alt="Logo Aranha Brazilian Jiu Jitsu Montmélian" width="280" height="280">
+            <h1>{{ accueil.slogan }}</h1>
+            <p>{{ accueil.presentation }}</p>
+            <div class="actions">
+                <a class="button" href="{{ path('tarifs') }}#inscription">S'inscrire</a>
+                <a class="button button--ghost" href="{{ path('planning') }}">Voir le planning</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="semaine-titre">
+        <div class="container">
+            <h2 id="semaine-titre">La semaine au club</h2>
+            {% set planning = content('planning') %}
+            <p class="lead">{{ planning.saison }}{% if planning.mention is defined %} · {{ planning.mention }}{% endif %}</p>
+            {% include 'partials/_planning.html.twig' %}
+            <p class="section__more"><a class="link-arrow" href="{{ path('planning') }}">Planning complet et adresses</a></p>
+        </div>
+    </section>
+
+    {% include 'partials/_instagram.html.twig' %}
+
+    <section class="section section--alt cta-band" aria-labelledby="essai-titre">
+        <div class="container">
+            <h2 id="essai-titre">Rejoindre le club</h2>
+            <p class="lead" style="margin-inline: auto">{{ accueil.rejoindre }}</p>
+            <div class="actions">
+                <a class="button" href="{{ path('tarifs') }}#inscription">Tarifs & inscription</a>
+                <a class="button button--ghost" href="{{ path('club') }}">Découvrir le club</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

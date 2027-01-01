@@ -1,0 +1,124 @@
+# Synchronise Instagram, prévient en cas de panne, puis reconstruit et met le site en ligne.
+# Déclenché : chaque heure par le Worker Cloudflare (workflow_dispatch), et à chaque publication depuis /admin (push).
+name: Synchroniser et déployer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Reconstruire et déployer même si rien n'a changé
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  APP_ENV: prod
+  APP_DEBUG: "0"
+  HAS_INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN != '' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.4"
+          extensions: gd
+          tools: composer
+          coverage: none
+
+      - name: Installer les dépendances
+        run: composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+
+      - name: Synchroniser Instagram
+        id: instagram
+        if: ${{ env.HAS_INSTAGRAM_TOKEN == 'true' }}
+        continue-on-error: true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: php bin/console app:sync-instagram --token-output="$RUNNER_TEMP/instagram-token"
+
+      - name: Enregistrer la clé Instagram renouvelée
+        if: ${{ always() && steps.instagram.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          token_file="$RUNNER_TEMP/instagram-token"
+          if [ -s "$token_file" ]; then
+            gh secret set INSTAGRAM_TOKEN --repo "$GITHUB_REPOSITORY" < "$token_file"
+            rm -f "$token_file"
+            echo "Clé Instagram renouvelée et enregistrée."
+          fi
+
+      - name: Alerter si la synchronisation est en panne depuis plus de 24 h
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT_MENTIONS: ${{ vars.ALERT_MENTIONS }}
+        run: |
+          title="La synchronisation Instagram ne fonctionne plus"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label alerte-synchro --json number --jq '.[0].number // empty')
+          set +e
+          body=$(php bin/console app:sync:status instagram --markdown)
+          status=$?
+          set -e
+          if [ "$status" -eq 2 ] && [ -z "$issue" ]; then
+            gh label create alerte-synchro --repo "$GITHUB_REPOSITORY" --color D93F0B --description "Synchronisation en panne" 2>/dev/null || true
+            printf '%s\n\n%s\n' "$body" "$ALERT_MENTIONS" | gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label alerte-synchro --body-file -
+          elif [ "$status" -gt 2 ]; then
+            echo "$body"
+            exit 1
+          elif [ "$status" -eq 0 ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --comment "La synchronisation fonctionne de nouveau. Ticket fermé automatiquement."
+          fi
+
+      - name: Enregistrer les données synchronisées
+        id: data
+        if: ${{ always() }}
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "données : synchronisation automatique"
+            git pull --rebase --autostash
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Construire le site
+        if: ${{ !cancelled() && (github.event_name == 'push' || steps.data.outputs.changed == 'true' || inputs.force) }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
+          CMS_REPO: ${{ github.repository }}
+          CMS_AUTH_URL: ${{ vars.CMS_AUTH_URL }}
+          CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
+        run: |
+          case "$SITE_URL" in
+            https://*) ;;
+            *) echo "::error::La variable SITE_URL doit être renseignée et commencer par https:// (Settings → Secrets and variables → Actions → Variables)."; exit 1 ;;
+          esac
+          php bin/console app:build
+
+      - name: Mettre en ligne sur Cloudflare Pages
+        if: ${{ !cancelled() && (github.event_name == 'push' || steps.data.outputs.changed == 'true' || inputs.force) }}
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build --project-name=${{ vars.PAGES_PROJECT }} --branch=main --commit-dirty=true

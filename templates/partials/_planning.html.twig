@@ -1,0 +1,20 @@
+{% set planning = content('planning') %}
+<ul class="legend" aria-label="Lieux">
+    {% for lieu in places() %}
+        <li style="--lieu-couleur: {{ lieu.couleur }}"><span class="legend__dot"></span>{{ lieu.nom }}</li>
+    {% endfor %}
+</ul>
+<div class="planning">
+    {% for jour, creneaux in planning_by_day() %}
+        <section class="day" aria-label="{{ jour|capitalize }}">
+            <h3>{{ jour }}</h3>
+            {% for creneau in creneaux %}
+                <div class="slot" style="--lieu-couleur: {{ creneau.lieu.couleur ?? 'var(--jaune)' }}">
+                    <span class="slot__time">{{ creneau.debut|replace({':': ' h '}) }} – {{ creneau.fin|replace({':': ' h '}) }}</span>
+                    <span class="slot__course">{{ creneau.cours }}</span>
+                    <span class="slot__meta"><span class="badge">{{ creneau.public_libelle }}</span> {{ creneau.lieu.nom ?? '' }}</span>
+                </div>
+            {% endfor %}
+        </section>
+    {% endfor %}
+</div>

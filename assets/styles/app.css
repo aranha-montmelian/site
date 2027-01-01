@@ -1,0 +1,1180 @@
+/* Aranha Montmélian — jaune sur noir. Contrastes vérifiés (WCAG AA) : voir la roadmap, brique 4.
+   Style : rayons fins, bordures en filet, animations lentes et discrètes (coupées si l'utilisateur
+   demande moins d'animations). */
+
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("../fonts/barlow-condensed-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Barlow Condensed";
+    src: url("../fonts/barlow-condensed-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --noir: #0b0b0b;
+    --anthracite: #1a1a1a;
+    --anthracite-clair: #242424;
+    --bordure: rgb(255 255 255 / 0.09);
+    --bordure-forte: rgb(255 255 255 / 0.18);
+    --jaune: #fedf00;
+    --jaune-voile: rgb(254 223 0 / 0.08);
+    --blanc: #f5f5f5;
+    --gris: #b8b8b8;
+    --rouge: #ff5a4e;
+    --lieu-1: #fedf00;
+    --lieu-2: #4cc777;
+    --lieu-3: #5aa9ff;
+    --lieu-4: #ff8a3d;
+    --rayon: 4px;
+    --rayon-petit: 2px;
+    --largeur: 1120px;
+    --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --police-titres: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --duree: 0.35s;
+    --ombre: 0 18px 40px -18px rgb(0 0 0 / 0.75);
+    --hauteur-entete: 76px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--noir);
+    color: var(--blanc);
+    font-family: var(--police);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+::selection {
+    background: var(--jaune);
+    color: var(--noir);
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Liens dans un texte : soulignement très fin et discret, qui passe au jaune au survol. */
+a {
+    color: var(--blanc);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgb(254 223 0 / 0.45);
+    text-underline-offset: 5px;
+    transition: color var(--duree) var(--courbe), text-decoration-color var(--duree) var(--courbe);
+}
+
+a:hover {
+    color: var(--jaune);
+    text-decoration-color: var(--jaune);
+}
+
+/* Lien isolé (« Planning complet → ») : petites capitales espacées, un filet se trace au survol et la
+   flèche glisse. */
+.link-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    color: var(--jaune);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.link-arrow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 1.4rem;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--courbe);
+}
+
+.link-arrow::after {
+    content: "→";
+    font-size: 1rem;
+    letter-spacing: 0;
+    transition: transform var(--duree) var(--courbe);
+}
+
+.link-arrow:hover {
+    color: var(--jaune);
+}
+
+.link-arrow:hover::before {
+    transform: scaleX(1);
+}
+
+.link-arrow:hover::after {
+    transform: translateX(5px);
+}
+
+:focus-visible {
+    outline: 2px solid var(--jaune);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--police-titres);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin: 0 0 0.6em;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin-top: 0.45em;
+    background: var(--jaune);
+}
+
+h3 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+.container {
+    width: min(100% - 2.5rem, var(--largeur));
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: var(--rayon-petit);
+    background: var(--jaune);
+    color: var(--noir);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Bandeau d'annonce */
+
+.annonce {
+    background: var(--jaune);
+    color: var(--noir);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    text-align: center;
+    padding: 0.55rem 1rem;
+}
+
+.annonce a {
+    color: var(--noir);
+    text-decoration-color: rgb(11 11 11 / 0.5);
+}
+
+.annonce a:hover {
+    color: var(--noir);
+    text-decoration-color: var(--noir);
+}
+
+/* En-tête : se resserre et s'opacifie légèrement au défilement (data-scrolled, posé par app.js). */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(11 11 11 / 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--duree) var(--courbe), border-color var(--duree) var(--courbe);
+}
+
+.header[data-scrolled] {
+    background: rgb(11 11 11 / 0.9);
+    border-bottom-color: var(--bordure);
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--hauteur-entete);
+    transition: min-height var(--duree) var(--courbe);
+}
+
+.header[data-scrolled] .header__inner {
+    min-height: 64px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--blanc);
+    text-decoration: none;
+    font-family: var(--police-titres);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.brand:hover {
+    color: var(--blanc);
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+    transition: transform 0.6s var(--courbe);
+}
+
+.brand:hover img {
+    transform: rotate(-8deg) scale(1.04);
+}
+
+.brand small {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--jaune);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+}
+
+.nav__toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-petit);
+    color: var(--blanc);
+    padding: 0.45rem 0.9rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color var(--duree) var(--courbe);
+}
+
+.nav__toggle:hover {
+    border-color: var(--jaune);
+}
+
+.nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__list a {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.8rem;
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+/* Filet jaune qui se déploie depuis le centre. */
+.nav__list a::after {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    right: 0.8rem;
+    bottom: 0.3rem;
+    height: 1px;
+    background: var(--jaune);
+    transform: scaleX(0);
+    transition: transform var(--duree) var(--courbe);
+}
+
+.nav__list a:hover {
+    color: var(--blanc);
+}
+
+.nav__list a:hover::after,
+.nav__list a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.nav__list a[aria-current="page"] {
+    color: var(--jaune);
+}
+
+.nav__list .nav__cta {
+    margin-left: 0.6rem;
+}
+
+.nav__list .nav__cta a {
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--rayon-petit);
+    background: var(--jaune);
+    color: var(--noir);
+    font-weight: 600;
+    transition: box-shadow var(--duree) var(--courbe), transform var(--duree) var(--courbe);
+}
+
+.nav__list .nav__cta a::after {
+    display: none;
+}
+
+.nav__list .nav__cta a:hover {
+    color: var(--noir);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px -8px rgb(254 223 0 / 0.55);
+}
+
+@media (max-width: 860px) {
+    .nav__toggle {
+        display: block;
+    }
+
+    .nav__list {
+        position: absolute;
+        inset: 100% 0 auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1.5rem;
+        background: rgb(11 11 11 / 0.97);
+        border-bottom: 1px solid var(--bordure);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity var(--duree) var(--courbe), transform var(--duree) var(--courbe), visibility 0s linear var(--duree);
+    }
+
+    .nav[data-open] .nav__list {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity var(--duree) var(--courbe), transform var(--duree) var(--courbe);
+    }
+
+    .nav__list a {
+        padding: 0.85rem 0;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--bordure);
+    }
+
+    .nav__list a::after {
+        left: 0;
+        right: auto;
+        width: 24px;
+        bottom: -1px;
+        transform-origin: left;
+    }
+
+    .nav__list .nav__cta {
+        margin: 1rem 0 0;
+    }
+
+    .nav__list .nav__cta a {
+        padding: 0.85rem 1.1rem;
+        text-align: center;
+        border-bottom: 0;
+    }
+}
+
+/* Boutons : légère élévation et reflet qui traverse le bouton au survol. */
+
+.button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    padding: 0.9rem 1.7rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--jaune);
+    background: var(--jaune);
+    color: var(--noir);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    text-decoration: none;
+    isolation: isolate;
+    transition:
+        transform var(--duree) var(--courbe),
+        box-shadow var(--duree) var(--courbe),
+        border-color var(--duree) var(--courbe),
+        color var(--duree) var(--courbe);
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--courbe);
+}
+
+.button::after {
+    content: "→";
+    font-size: 1rem;
+    letter-spacing: 0;
+    transition: transform var(--duree) var(--courbe);
+}
+
+.button:hover {
+    color: var(--noir);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -12px rgb(254 223 0 / 0.5);
+}
+
+.button:hover::before {
+    transform: translateX(120%);
+}
+
+.button:hover::after {
+    transform: translateX(4px);
+}
+
+.button:active {
+    transform: translateY(0);
+    transition-duration: 0.1s;
+}
+
+.button--ghost {
+    background: rgb(11 11 11 / 0.25);
+    border-color: var(--bordure-forte);
+    color: var(--blanc);
+}
+
+.button--ghost::before {
+    background: var(--jaune-voile);
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--duree) var(--courbe);
+}
+
+.button--ghost:hover {
+    border-color: var(--jaune);
+    color: var(--jaune);
+    box-shadow: none;
+}
+
+.button--ghost:hover::before {
+    transform: none;
+    opacity: 1;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+/* Accueil : la photo se recadre lentement à l'ouverture, puis le contenu apparaît par étapes.
+   Le bandeau passe sous l'en-tête translucide. */
+
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(92vh, 900px);
+    margin-top: calc(-1 * var(--hauteur-entete));
+    padding: calc(var(--hauteur-entete) + 4rem) 0 5rem;
+    overflow: hidden;
+    text-align: center;
+    background-color: var(--noir);
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.hero::after {
+    z-index: -2;
+    background-image: var(--hero-image);
+    background-size: cover;
+    background-position: center 35%;
+    animation: hero-recadrage 14s var(--courbe) both;
+}
+
+.hero::before {
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at center, rgb(11 11 11 / 0.4), rgb(11 11 11 / 0.88) 72%),
+        linear-gradient(to bottom, rgb(11 11 11 / 0.55), transparent 30%, var(--noir));
+}
+
+.hero .container > * {
+    animation: apparition 1s var(--courbe) both;
+}
+
+.hero .container > :nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.hero .container > :nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.hero .container > :nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.hero__logo {
+    width: clamp(160px, 24vw, 260px);
+    margin: 0 auto 1.8rem;
+    filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.65));
+}
+
+.hero h1 {
+    max-width: 20ch;
+    margin-inline: auto;
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    letter-spacing: 0.01em;
+    line-height: 0.98;
+    text-wrap: balance;
+}
+
+.hero p {
+    max-width: 52ch;
+    margin: 0 auto 2.4rem;
+    color: rgb(245 245 245 / 0.86);
+    font-size: 1.15rem;
+    font-weight: 300;
+}
+
+.hero .actions {
+    justify-content: center;
+}
+
+@keyframes hero-recadrage {
+    from {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Apparition au défilement : app.js pose .reveal sur les éléments encore hors de l'écran, puis
+   .is-visible quand ils y entrent, avec un léger décalage entre voisins (--delai). Sans JavaScript,
+   tout reste visible. */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.9s var(--courbe) var(--delai, 0s),
+        transform 0.9s var(--courbe) var(--delai, 0s);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Sections */
+
+.section {
+    padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+}
+
+.section--alt {
+    background: linear-gradient(to bottom, var(--anthracite), #141414);
+    border-block: 1px solid var(--bordure);
+}
+
+.section__more {
+    margin: 1.75rem 0 0;
+}
+
+.page-header {
+    padding: clamp(3rem, 7vw, 5rem) 0 0;
+}
+
+.page-header + .section {
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.page-header h1 {
+    animation: apparition 0.9s var(--courbe) both;
+}
+
+.lead {
+    color: var(--gris);
+    font-size: 1.15rem;
+    font-weight: 300;
+    max-width: 62ch;
+}
+
+.muted {
+    color: var(--gris);
+}
+
+/* Planning */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    font-size: 0.92rem;
+    color: var(--gris);
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.legend__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--lieu-couleur, var(--jaune));
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.06);
+}
+
+.planning {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.day {
+    position: relative;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1.25rem 1.1rem;
+    transition:
+        border-color var(--duree) var(--courbe),
+        box-shadow var(--duree) var(--courbe),
+        opacity 0.9s var(--courbe) var(--delai, 0s),
+        transform 0.9s var(--courbe) var(--delai, 0s);
+}
+
+.day:hover {
+    border-color: var(--bordure-forte);
+    box-shadow: var(--ombre);
+}
+
+.day h3 {
+    color: var(--jaune);
+    font-size: 1.2rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.slot {
+    border-left: 2px solid var(--lieu-couleur, var(--jaune));
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin-bottom: 1rem;
+    transition: padding var(--duree) var(--courbe);
+}
+
+.slot:hover {
+    padding-left: 1rem;
+}
+
+.slot:last-child {
+    margin-bottom: 0;
+}
+
+.slot__time {
+    display: block;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+}
+
+.slot__course {
+    display: block;
+    font-size: 0.97rem;
+}
+
+.slot__meta {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--gris);
+    font-size: 0.85rem;
+}
+
+.badge {
+    display: inline-block;
+    margin-right: 0.3rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--bordure-forte);
+    border-radius: var(--rayon-petit);
+    color: var(--blanc);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.notes {
+    margin: 1.75rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--gris);
+    font-size: 0.95rem;
+}
+
+/* Cartes : lieux, tarifs, coachs */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.card {
+    position: relative;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 1.75rem;
+    transition:
+        border-color var(--duree) var(--courbe),
+        box-shadow var(--duree) var(--courbe),
+        opacity 0.9s var(--courbe) var(--delai, 0s),
+        transform 0.9s var(--courbe) var(--delai, 0s);
+}
+
+/* Filet de couleur qui se trace en haut de la carte au survol (toujours visible pour un lieu). */
+.card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 1px;
+    border-radius: var(--rayon) var(--rayon) 0 0;
+    background: var(--lieu-couleur, var(--jaune));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--courbe);
+}
+
+.card:hover {
+    border-color: var(--bordure-forte);
+    box-shadow: var(--ombre);
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+.card--lieu::before {
+    height: 2px;
+    transform: none;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    display: block;
+    color: var(--jaune);
+    font-family: var(--police-titres);
+    font-size: 3.4rem;
+    font-weight: 600;
+    line-height: 1;
+    margin: 0.6rem 0 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.price small {
+    color: var(--gris);
+    font-family: var(--police);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.coach {
+    text-align: center;
+}
+
+.coach__photo {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 1.25rem;
+    padding: 4px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgb(254 223 0 / 0.6);
+    background: var(--noir);
+    transition: transform 0.6s var(--courbe), border-color var(--duree) var(--courbe);
+}
+
+.coach:hover .coach__photo {
+    transform: scale(1.03);
+    border-color: var(--jaune);
+}
+
+.coach__role {
+    color: var(--jaune);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+}
+
+/* Inscription */
+
+.inscription {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 860px) {
+    .inscription {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-embed {
+    width: 100%;
+    height: 1400px;
+    border: 0;
+    border-radius: var(--rayon);
+    background: var(--blanc);
+}
+
+.form-button {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .form-embed {
+        display: none;
+    }
+
+    .form-button {
+        display: inline-flex;
+    }
+}
+
+.contact-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.contact-list li {
+    margin-bottom: 0.5rem;
+}
+
+.contact-list a {
+    color: var(--gris);
+    text-decoration: none;
+}
+
+.contact-list a:hover {
+    color: var(--jaune);
+}
+
+/* Instagram */
+
+.instagram {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.instagram a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--rayon-petit);
+    aspect-ratio: 1;
+    background: var(--anthracite);
+}
+
+.instagram a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(11 11 11 / 0.55), transparent 55%);
+    box-shadow: inset 0 0 0 1px rgb(254 223 0 / 0);
+    opacity: 0;
+    transition: opacity 0.5s var(--courbe), box-shadow 0.5s var(--courbe);
+}
+
+.instagram img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--courbe);
+}
+
+.instagram a:hover img,
+.instagram a:focus-visible img {
+    transform: scale(1.06);
+}
+
+.instagram a:hover::after,
+.instagram a:focus-visible::after {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px rgb(254 223 0 / 0.7);
+}
+
+.instagram__video {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 1;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgb(11 11 11 / 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--jaune);
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+}
+
+/* Bandes d'appel */
+
+.cta-band {
+    text-align: center;
+}
+
+.cta-band h2::after {
+    margin-inline: auto;
+}
+
+.cta-band .actions {
+    justify-content: center;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+    align-items: center;
+}
+
+/* Mentions légales */
+
+.legal dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.75rem 2rem;
+}
+
+.legal dt {
+    font-weight: 600;
+}
+
+.legal dd {
+    margin: 0;
+    color: var(--gris);
+}
+
+.todo {
+    color: var(--rouge);
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .legal dl {
+        grid-template-columns: 1fr;
+    }
+
+    .legal dd {
+        margin-bottom: 0.6rem;
+    }
+}
+
+/* Pied de page : liens gris, sans soulignement, qui s'éclairent au survol. */
+
+.footer {
+    border-top: 1px solid var(--bordure);
+    background: #101010;
+    padding: 4rem 0 2rem;
+    color: var(--gris);
+    font-size: 0.95rem;
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.footer h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+    color: var(--blanc);
+}
+
+.footer h2::after {
+    width: 24px;
+    height: 1px;
+    margin-top: 0.7em;
+}
+
+.footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer li {
+    margin-bottom: 0.55rem;
+}
+
+.footer a {
+    color: var(--gris);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--jaune);
+}
+
+.footer__links {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--bordure);
+    padding-top: 1.75rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
